@@ -70,7 +70,7 @@ struct obj {
 
 struct obj_string {
     size_t len;
-    char *data;
+    char data[];
 };
 
 struct obj_string_list {
@@ -171,7 +171,6 @@ void obj_pool_cleanup(obj_pool_t *pool){
     }
     for(obj_string_list_t *string_list = pool->string_list; string_list;){
         obj_string_list_t *next = string_list->next;
-        free(string_list->string.data);
         free(string_list);
         string_list = next;
     }
@@ -268,31 +267,21 @@ obj_t *obj_pool_add_cell(obj_pool_t *pool, obj_t *head, obj_t *tail){
 obj_string_t *obj_pool_string_alloc(obj_pool_t *pool, size_t len){
 
     /* add new linked list entry */
-    obj_string_list_t *string_list = malloc(sizeof(*string_list));
+    obj_string_list_t *string_list = malloc(sizeof(*string_list) + len);
     if(!string_list){
-        fprintf(stderr, "%s: Couldn't allocate new string list node\n",
-            __func__);
+        fprintf(stderr,
+            "%s: Couldn't allocate string list node (len=%zu)\n",
+            __func__, len);
         perror("malloc");
         return NULL;
     }
     string_list->next = pool->string_list;
     pool->string_list = string_list;
 
-    /* alloc new string (new last entry of pool->strings) */
+    /* set up string */
     obj_string_t *string = &string_list->string;
-    string->data = NULL;
-    string->len = 0;
-    char *data = malloc(len);
-    if(!data){
-        fprintf(stderr,
-            "%s: Couldn't allocate string of %zu bytes\n",
-                __func__, len);
-        perror("malloc");
-        return NULL;
-    }
-    string->data = data;
+    memset(string->data, 0, len);
     string->len = len;
-
     return string;
 }
 
