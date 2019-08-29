@@ -38,8 +38,8 @@ color magenta "((=|\.|)\.|`)\"(\\.|[^"])*\""
 # Freeform Names
 color cyan "\[(\\.|[^]])*\]"
 
-# Typecasts
-color blue "\{(\\.|[^}])*\}"
+# Chars
+color brightgreen "\{(\\.|[^}])\}"
 
 # Comments
 color brightblack "(^|[[:space:]])#.*$"
