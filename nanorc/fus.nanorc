@@ -31,6 +31,9 @@ color brightblue "@"
 # Integers
 color yellow "(-|\<)[0-9]+\>"
 
+# Chars
+color brightgreen "\\(\\.|.)"
+
 # Strings & String Syms
 color green "\"(\\.|[^"])*\""
 color magenta "((=|\.|)\.|`)\"(\\.|[^"])*\""
@@ -38,8 +41,8 @@ color magenta "((=|\.|)\.|`)\"(\\.|[^"])*\""
 # Freeform Names
 color cyan "\[(\\.|[^]])*\]"
 
-# Chars
-color brightgreen "\{(\\.|[^}])\}"
+# Typecasts
+color blue "\{(\\.|[^}])*\}"
 
 # Comments
 color brightblack "(^|[[:space:]])#.*$"
