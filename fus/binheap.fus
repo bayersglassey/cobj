@@ -93,15 +93,15 @@ Example:
             new =mkheap()(heap)
             add(heap x)(heap)
             test
-    
+
         def test_binheap()():
             @mkheap 1 @add
             pop 1 == assert
             len 0 == assert
-            
+
             12 @c0 @p 12 == assert
             12 @c1 @p 12 == assert
-            
+
             @test
 
 THIS CAN CLEARLY BE SIMPLIFIED if we remove the distinction between files and modules.
@@ -117,10 +117,10 @@ Example:
         @mkheap 1 @add
         pop 1 == assert
         len 0 == assert
-        
+
         12 @c0 @p 12 == assert
         12 @c1 @p 12 == assert
-        
+
         @test
 
 ...ok, now we're getting somewhere.
